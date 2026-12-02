@@ -140,7 +140,7 @@ function clickedPlayButton() {
   // Increase pet happiness
   pet_info.happiness += 1;
   // Decrease pet weight
-  pet_info.weight -= 1;
+  pet_info.weight += 1;
   // Increase pet sleepiness
   pet_info.sleepiness += 1;
   checkAndUpdatePetInfoInHtml();
