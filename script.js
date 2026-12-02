@@ -3,15 +3,22 @@ $(function() { // Makes sure that your function is called once all the DOM eleme
   // Called function to update the name, happiness, and weight of our pet in our HTML
   checkAndUpdatePetInfoInHtml();
 
+  document.querySelector("#demo-404").addEventListener("click", trigger404);
+  document.querySelector("#demo-typeerror").addEventListener("click", triggerTypeError);
+  document.querySelector("#demo-violation").addEventListener("click", triggerViolation);
+  document.querySelector("#console-log").addEventListener("click", logInfo);
+  document.querySelector("#console-warning").addEventListener("click", logWarning);
+  document.querySelector("#console-error").addEventListener("click", logError);
+  document.querySelector("#console-table").addEventListener("click", logTable);
+  document.querySelector("#console-group").addEventListener("click", logGroup);
+  document.querySelector("#console-custom").addEventListener("click", logCustom);
+
   // When each button is clicked, it will "call" function for that button (functions are below)
   $('.treat-button').click(clickedTreatButton);
   $('.play-button').click(clickedPlayButton);
   $('.exercise-button').click(clickedExerciseButton);
   $('.rest-button').click(clickedRestButton);
 
-
-
-  
 })
 
 var petMessageTimer;
@@ -21,28 +28,63 @@ var happySound = new Audio('/sounds/happy.mp3');
 var treatSound = new Audio('/sounds/treat.mp3');
 
 // Add a variable "pet_info" equal to a object with the name (string), weight (number), and happiness (number) of your pet
-var pet_info = {name:"Billy", weight: 12, happiness: 1, sleepiness: 0};
+var pet_info = {name: "Billy", weight: 12, happiness: 1, sleepiness: 0};
 
 function logInfo() {
-  console.info("Giga Pet information");
+  console.info("Info: Billy says hi!");
   console.log("Current pet:", pet_info);
-
-  console.warn("Warning: Pet is getting hungry!");
-  console.error("Error: Pet is starving!");
-
-  console.group("Giga Pet Stats");
-  console.table([
-    {stat: "Name", value: pet_info.name},
-    {stat: "Weight", value: pet_info.weight},
-    {stat: "Happiness", value: pet_info.happiness},
-    {stat: "Sleepiness", value: pet_info.sleepiness}
-  ]);
-  console.groupEnd();
-
-  console.log("%cGiga Pet is different but that's okay!", "color: blue; font-size: 16px; font-weight: bold;");
 }
 
-logInfo();
+function logWarning() {
+  console.warn("Warning: Billy is getting sleepy.");
+}
+
+function logError() {
+  console.error("Error: Billy is doing backflips.");
+}
+
+function logTable() {
+  console.table([
+    { stat: "Name", value: pet_info.name },
+    { stat: "Weight", value: pet_info.weight },
+    { stat: "Happiness", value: pet_info.happiness },
+    { stat: "Sleepiness", value: pet_info.sleepiness }
+  ]);
+}
+
+function logGroup() {
+  console.group("Giga Pet status (Hidden)");
+  console.info("Billy's current status:", pet_info);
+  console.info("Bongo's current status:", { name: "Bongo", weight: 8, happiness: 5, sleepiness: 2 });
+  console.info("Ziggy's current status:", { name: "Ziggy", weight: 10, happiness: 7, sleepiness: 1 });
+  console.info("Luna's current status:", { name: "Luna", weight: 6, happiness: 9, sleepiness: 3 });
+  console.groupEnd();
+}
+
+function logCustom() {
+  console.log(
+    "%cBilly is different and that's okay!",
+    "color: #ce0404; background: #160bed; font-weight: bold; padding: 4px;"
+  );
+}
+
+function trigger404() {
+  const missingImage = new Image();
+  missingImage.src = "images/devtools-missing-file.png";
+}
+
+function triggerTypeError() {
+  const missingPet = undefined;
+  missingPet.name; // Intentionally causes a TypeError
+}
+
+function triggerViolation() {
+  const start = performance.now();
+
+  while (performance.now() - start < 1000) {
+    // Intentional one second busy loop for the demo
+  }
+}
 
 function clickedTreatButton() {
   if (!petIsAlive || !petIsHappy || petNeedsRest()) {
